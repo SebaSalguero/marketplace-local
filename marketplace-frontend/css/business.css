@@ -1,0 +1,538 @@
+/* ==========================
+   VARIABLES
+========================== */
+
+:root {
+
+  /* Colores */
+  --color-primary: #0c8a3e;
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-text: #222222;
+  --color-text-light: rgba(255, 255, 255, .95);
+
+  /* Banner */
+  --banner-overlay:
+    linear-gradient(
+      rgba(0,0,0,.45),
+      rgba(0,0,0,.75)
+    );
+
+  /* Botones transparentes */
+  --glass: rgba(255,255,255,.18);
+  --glass-hover: rgba(255,255,255,.28);
+  --glass-light: rgba(255,255,255,.15);
+
+  /* Bordes */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-round: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 5px 18px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 30px rgba(0,0,0,.15);
+
+  /* Espaciados */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 35px;
+
+  /* Transiciones */
+  --transition: .2s;
+
+}
+
+/* ==========================
+   RESET
+========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: var(--color-background);
+
+  color: var(--color-text);
+
+}
+
+/* ==========================
+   CONTENEDOR
+========================== */
+
+#businessContainer,
+.products-section {
+  width: min(1400px, 95%);
+  margin: auto;
+}
+
+.back-btn{
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:var(--shadow-sm);
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    padding:0;
+
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    z-index:10;
+
+}
+
+.back-btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+.back-icon{
+
+    width:18px;
+    height:18px;
+
+    object-fit:contain;
+
+}
+
+/* ==========================
+   BANNER
+========================== */
+
+.business-banner{
+
+    width:100%;
+
+    margin:20px auto 0;
+
+    height:220px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background-size:cover;
+
+    background-position:center;
+
+    position:relative;
+
+}
+
+.business-card{
+
+    width:min(780px,92%);
+
+    margin:-55px auto 50px;
+
+    background:white;
+
+    border-radius:22px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+
+    padding:35px;
+
+    position:relative;
+
+}
+
+.banner-overlay{
+
+    width:100%;
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        rgba(0,0,0,.15),
+
+        rgba(0,0,0,.55)
+
+    );
+
+}
+
+.business-logo{
+
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    border:6px solid white;
+
+    object-fit:cover;
+
+    background:white;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+
+}
+
+.business-logo-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:-90px;
+
+    margin-bottom:20px;
+
+}
+
+.business-info {
+  flex: 1;
+  text-align:center;
+}
+
+.business-info h1 {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
+}
+
+.business-description{
+
+    max-width:520px;
+
+    margin:20px auto;
+
+    line-height:1.7;
+
+    color:#666;
+
+}
+
+.business-meta{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin-top:30px;
+
+}
+
+.business-meta span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    background:#f4f4f4;
+
+    font-size:.95rem;
+
+}
+
+.meta-icon{
+
+    width:20px;
+
+}
+
+.business-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:16px;
+
+    margin-top:30px;
+
+}
+
+.social-btn{
+
+    width:52px;
+
+    height:52px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    background:#f4f4f4;
+
+    transition:.25s;
+
+}
+
+.social-btn:hover{
+
+    transform:translateY(-4px);
+
+    background:#ececec;
+
+}
+
+.social-icon{
+
+    width:24px;
+
+}
+
+.verified-icon{
+
+    width:28px;
+
+    margin-left:10px;
+
+    vertical-align:middle;
+
+}
+
+/* ==========================
+   PRODUCTOS
+========================== */
+
+.products-section {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+
+.products-section h2 {
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+.products-grid {
+
+  display: grid;
+
+  grid-template-columns:
+      repeat(auto-fit, minmax(180px, 1fr));
+
+  gap: 24px;
+
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.product-card {
+
+  background: var(--color-surface);
+
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  box-shadow: var(--shadow-sm);
+
+}
+
+.product-card:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow: var(--shadow-lg);
+
+}
+
+.product-image {
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+
+}
+
+.product-content {
+
+  padding: 16px;
+
+}
+
+.product-content h3 {
+
+  font-size: 1rem;
+
+  margin-bottom: 10px;
+
+}
+
+.product-content p {
+
+  font-size: 1.2rem;
+
+  font-weight: bold;
+
+  color: var(--color-primary);
+
+}
+
+/* ==========================
+   WHATSAPP
+========================== */
+
+.floating-whatsapp {
+
+  position: fixed;
+
+  bottom: 20px;
+
+  right: 20px;
+
+  z-index: 999;
+
+}
+
+.floating-whatsapp a {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  transition: .2s;
+
+}
+
+.floating-whatsapp a:hover {
+
+  transform: scale(1.08);
+
+}
+
+.whatsapp-icon {
+
+  width: 60px;
+
+  height: 60px;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 768px) {
+
+  .business-banner {
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .banner-overlay {
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+  }
+
+  .business-logo {
+
+    width: 110px;
+
+    height: 110px;
+
+  }
+
+  .business-info h1 {
+
+    font-size: 1.8rem;
+
+  }
+
+  .business-description {
+
+    max-width: 100%;
+
+  }
+
+  .business-meta {
+
+    justify-content: center;
+
+  }
+
+  .business-actions {
+
+    justify-content: center;
+
+  }
+
+  .products-grid {
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 16px;
+
+  }
+
+}
+
+@media (min-width: 900px) {
+
+  .products-grid {
+
+    grid-template-columns:
+      repeat(auto-fit, minmax(220px, 1fr));
+
+  }
+
+}

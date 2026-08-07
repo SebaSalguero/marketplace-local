@@ -1,0 +1,58 @@
+@import url("following.css");
+
+.categories-feed{
+
+  max-width:1200px;
+
+  margin:auto;
+
+  padding:20px;
+
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+
+}
+
+.category-section{
+
+  background:white;
+
+  border-radius:22px;
+
+  padding:18px;
+
+  box-shadow:
+    0 8px 25px
+    rgba(0,0,0,0.06);
+
+}
+
+.category-header{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  margin-bottom:16px;
+
+}
+
+.category-image{
+
+  width:52px;
+  height:52px;
+
+  border-radius:14px;
+
+  object-fit:cover;
+
+}
+
+.category-header h2{
+
+  font-size:20px;
+
+}

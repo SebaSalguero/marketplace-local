@@ -1,0 +1,257 @@
+body{
+
+    margin:0;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#f5f5f7;
+
+    color:#222;
+
+}
+
+
+/* ---------- HEADER ---------- */
+
+.page-header{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:10;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:15px 18px;
+
+    background:#fff;
+
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.page-header h1{
+
+    margin:0;
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.back-btn{
+
+    border:none;
+
+    background:none;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
+
+/* ---------- CONTENEDOR ---------- */
+
+#reviewsContainer{
+
+    max-width:850px;
+
+    margin:25px auto;
+
+    padding:0 15px;
+
+}
+
+
+/* ---------- TARJETA ---------- */
+
+.seller-review-card{
+
+    background:#fff;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+
+}
+
+.seller-review-card strong{
+
+    display:block;
+
+    font-size:16px;
+
+    margin-bottom:8px;
+
+}
+
+
+/* ---------- ESTRELLAS ---------- */
+
+.review-stars{
+
+    color:#f5b301;
+
+    font-size:20px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* ---------- TEXTO ---------- */
+
+.seller-review-card p{
+
+    margin:8px 0;
+
+    line-height:1.5;
+
+}
+
+
+/* ---------- RESPUESTA ---------- */
+
+.owner-reply{
+
+    margin-top:16px;
+
+    padding:14px;
+
+    border-left:4px solid #6d4aff;
+
+    background:#f8f6ff;
+
+    border-radius:8px;
+
+}
+
+.owner-reply strong{
+
+    color:#6d4aff;
+
+    display:block;
+
+    margin-bottom:8px;
+
+}
+
+
+/* ---------- BOTONES ---------- */
+
+.reply-review-btn{
+
+    margin-top:14px;
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#6d4aff;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.reply-review-btn:hover{
+
+    background:#5635dd;
+
+}
+
+
+/* ---------- TEXTAREA ---------- */
+
+textarea{
+
+    width:100%;
+
+    min-height:90px;
+
+    resize:vertical;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border:1px solid #d8d8d8;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    box-sizing:border-box;
+
+}
+
+
+/* ---------- BOTON GUARDAR ---------- */
+
+#reviewsContainer button{
+
+    margin-top:12px;
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#6d4aff;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#reviewsContainer button:hover{
+
+    background:#5635dd;
+
+}
+
+
+/* ---------- MENSAJE VACIO ---------- */
+
+.empty-state{
+
+    text-align:center;
+
+    color:#777;
+
+    padding:50px 20px;
+
+    font-size:17px;
+
+}
+
+
+.back-icon{
+
+    width:18px;
+    height:18px;
+
+    object-fit:contain;
+
+}

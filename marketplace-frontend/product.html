@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Producto</title>
+
+  <link
+    rel="stylesheet"
+    href="css/styles.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/product.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+</head>
+
+<body>
+
+  <main class="product-page">
+
+    <!-- HEADER -->
+
+    <header class="product-header">
+
+      <button class="back-btn" onclick="goBack()">
+        <img src="assets/icons/back.png" class="back-icon">
+      </button>
+
+      <h2 id="storeName">
+        Comercio
+      </h2>
+
+    </header>
+
+    <!-- TABS -->
+
+    <nav class="product-tabs">
+
+      <button
+        class="tab-btn active"
+        data-tab="publication"
+      >
+        Publicación
+      </button>
+
+      <button
+        class="tab-btn"
+        data-tab="business"
+      >
+        Información
+      </button>
+
+      <button
+        class="tab-btn"
+        data-tab="reviews"
+      >
+        Calificaciones
+      </button>
+
+    </nav>
+
+    <!-- PUBLICACION -->
+
+    <section
+      id="publicationTab"
+      class="tab-content active"
+    >
+
+      <section
+        id="productContainer"
+        class="product-main"
+      >
+
+      </section>
+
+      <section class="products-section">
+
+        <h2>
+          Más productos del vendedor
+        </h2>
+
+        <div
+          id="sellerProducts"
+          class="grid"
+        >
+
+        </div>
+
+      </section>
+
+      <section class="products-section">
+
+        <h2>
+          Productos relacionados
+        </h2>
+
+        <div
+          id="relatedProducts"
+          class="grid"
+        >
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- INFORMACION -->
+
+    <section
+      id="businessTab"
+      class="tab-content"
+    >
+
+      <div id="businessInfo">
+
+      </div>
+
+    </section>
+
+    <!-- RESEÑAS -->
+
+    <section
+        id="reviewsTab"
+        class="tab-content"
+    >
+
+        <div id="reviewsSummary"></div>
+
+        <div id="myReview"></div>
+
+        <div id="reviewsContainer"></div>
+
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/product.js"></script>
+
+</body>
+
+</html>

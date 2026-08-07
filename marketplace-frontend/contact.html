@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Contacto
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="css/contact.css"
+  >
+
+</head>
+
+<body>
+
+  <div class="contact-page">
+
+    <div class="contact-card">
+
+      <h1>
+        Contacto
+      </h1>
+
+      <p class="contact-subtitle">
+        ¿Tenés una consulta, sugerencia o necesitás ayuda?
+        Escribinos y te responderemos lo antes posible.
+      </p>
+
+      <div class="contact-form">
+
+        <input
+          id="contactName"
+          placeholder="Nombre"
+        >
+
+        <input
+          id="contactEmail"
+          placeholder="Email"
+        >
+
+        <input
+          id="contactPhone"
+          placeholder="Teléfono"
+        >
+
+        <input
+          id="contactSubject"
+          placeholder="Asunto"
+        >
+
+        <textarea
+          id="contactMessage"
+          placeholder="Escribí tu mensaje..."
+        ></textarea>
+
+        <button
+          class="contact-btn"
+          onclick="sendContactMessage()"
+        >
+          Enviar mensaje
+        </button>
+
+        <p id="contactResult"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/contact.js"></script>
+
+</body>
+
+</html>
