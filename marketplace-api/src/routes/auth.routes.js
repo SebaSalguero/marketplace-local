@@ -4,7 +4,7 @@ const router = express.Router();
 
 const pool = require("../db/database");
 
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 
 const jwt = require("jsonwebtoken");
 
