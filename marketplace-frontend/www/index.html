@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Marketplace Local</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+    <div id="sidebar" class="sidebar">
+
+      <!-- HEADER -->
+
+      <div class="sidebar-header" id="sidebarHeader">
+
+        <div class="sidebar-avatar">
+          S
+        </div>
+
+        <div class="sidebar-user-info">
+
+          <h3 id="sidebarUsername">
+            Sebastián
+          </h3>
+
+          <p id="sidebarEmail">
+            usuario@email.com
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- USER MENU -->
+
+      <div class="sidebar-section">
+
+        <button id="favoritesBtn" class="sidebar-item">
+          <img
+              src="assets/icons/favoritoblancoside.png"
+              class="sidebar-icon"
+          >
+          Favoritos
+        </button>
+
+        <button id="followingBtn" class="sidebar-item">
+
+          <img
+            src="assets/icons/tiendasSeguidas.png"
+            class="sidebar-icon"
+          >
+
+          Tiendas seguidas
+
+        </button>
+
+      </div>
+
+      <!-- PANEL -->
+
+      <div
+        id="sidebarPanelSection"
+        class="sidebar-section hidden"
+      >
+
+      <div
+        id="sidebarPanelItems"
+      ></div>
+
+      </div>
+
+      <!-- NAVIGATION -->
+
+      <div class="sidebar-section">
+
+        <button
+          class="sidebar-item"
+          onclick="
+            window.location.href=
+            'categories.html'
+          "
+        >
+
+          <img
+            src="assets/icons/categorias.png"
+            class="sidebar-icon"
+          >
+
+          Categorias
+
+        </button>
+
+        <button
+          class="sidebar-item"
+          onclick="
+            window.location.href=
+            'businesses.html'
+          "
+        >
+          <img
+            src="assets/icons/comercios.png"
+            class="sidebar-icon"
+          >
+          Comercios
+        </button>
+
+        <button
+          class="sidebar-item"
+          onclick="
+            window.location.href=
+            'contact.html'
+          "
+        >
+          <img
+            src="assets/icons/contacto.png"
+            class="sidebar-icon"
+          > 
+          Contacto
+        </button>
+
+      </div>
+
+      <!-- FOOTER -->
+
+      <div class="sidebar-footer">
+
+        <button
+          id="sidebarAction1"
+          class="sidebar-footer-btn"
+        >
+          Editar perfil
+        </button>
+
+        <button
+          id="sidebarAction2"
+          class="sidebar-footer-btn logout"
+        >
+          Cerrar sesión
+        </button>
+
+      </div>
+
+    </div>
+
+    <header class="header">
+
+        <div class="header-top">
+
+            <button
+                class="menu-btn"
+                onclick="openSidebar()"
+            >
+                ☰
+            </button>
+
+            <div class="header-search">
+
+                    <input
+                        type="search"
+                        id="productSearch"
+                        name="no-autocomplete-search"
+                        placeholder="Buscar productos..."
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+
+            </div>
+
+            
+            <div class="profile-wrapper">
+
+                <button
+                    id="headerProfileBtn"
+                    class="header-profile-btn"
+                    onclick="toggleProfileMenu(event)">
+                    Iniciar sesión
+                </button>
+
+                <div
+                    id="profileMenu"
+                    class="profile-menu hidden">
+
+                    <div class="profile-menu-header">
+
+                        <div
+                            id="profileMenuAvatar"
+                            class="profile-menu-avatar">
+                            S
+                        </div>
+
+                        <div class="profile-menu-info">
+
+                            <h3 id="profileMenuName"></h3>
+
+                            <p id="profileMenuUsername"></p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="profile-menu-btn"
+                        onclick="openEditProfileModal()">
+
+                        Editar perfil
+
+                    </button>
+
+                    <button
+                        class="profile-menu-btn logout-btn"
+                        onclick="logout()">
+
+                        Cerrar sesión
+
+                    </button>
+
+                </div>
+
+            </div>
+            
+
+
+        </div>
+
+
+    </header>
+
+
+    <div class="publication-tabs">
+
+        <button
+            class="publication-tab active"
+            data-type="all"
+            onclick="changePublicationType('all')">
+
+            Todos
+
+        </button>
+
+        <button
+            class="publication-tab"
+            data-type="product"
+            onclick="changePublicationType('product')">
+
+            Productos
+
+        </button>
+
+        <button
+            class="publication-tab"
+            data-type="service"
+            onclick="changePublicationType('service')">
+
+            Servicios
+
+        </button>
+
+        <div class="publication-line"></div>
+
+    </div>
+
+
+  <main>
+
+    <section class="home-banner-section">
+
+      <div id="bannersContainer"></div>
+
+    </section>
+
+      <section>
+
+        <div
+          id="categoriesContainer"
+          class="categories-scroll"
+        ></div>
+
+      </section>
+
+      <section>
+
+        <h2>Productos recientes</h2>
+
+        <div id="productsContainer" class="grid"></div>
+
+      </section>
+
+      <section>
+
+        <div
+          id="businessesContainer"
+          class="businesses-grid"
+        ></div>
+
+      </section>
+
+
+
+
+
+  </main>
+
+    <!-- MODAL LOGIN -->
+
+    <div
+      id="authModal"
+      class="modal hidden"
+    >
+
+      <div class="auth-modal-content">
+
+        <span
+          class="close-btn"
+          onclick="closeAuthModal()"
+        >
+          ×
+        </span>
+
+        <h2 id="authTitle">
+          Iniciar sesión
+        </h2>
+
+        <input
+          type="text"
+          id="authUsername"
+          placeholder="Usuario"
+          class="hidden"
+        >
+
+        <input
+          type="email"
+          id="authEmail"
+          placeholder="Email"
+          autocomplete="username"
+        >
+
+        <input
+          type="password"
+          id="authPassword"
+          placeholder="Contraseña"
+          autocomplete="current-password"
+        >
+
+        <button id="authButton">
+          Ingresar
+        </button>
+
+        <p
+          id="toggleAuth"
+          class="toggle-auth"
+        >
+          ¿Todavía no tenés cuenta?
+        </p>
+
+        <p id="errorMessage"></p>
+
+      </div>
+
+    </div>
+
+    <!-- REGISTER CHOICE MODAL -->
+
+    <div
+      id="registerChoiceModal"
+      class="modal hidden"
+    >
+
+      <div class="auth-modal-content">
+
+        <h2>
+          ¿Cómo querés empezar?
+        </h2>
+
+        <p>
+          Podés comprar o abrir tu propio comercio.
+        </p>
+
+
+        <button
+          onclick="continueAsBuyer()"
+        >
+          Quiero comprar
+        </button>
+
+
+        <button
+          onclick="continueAsSeller()"
+        >
+          Quiero abrir un comercio
+        </button>
+
+
+      </div>
+
+    </div>
+
+<!-- EDIT PROFILE MODAL -->
+
+<div
+  id="editProfileModal"
+  class="modal hidden"
+>
+
+  <div class="auth-modal-content">
+
+    <span
+      id="editProfileClose"
+      class="close-btn"
+      onclick="closeEditProfileModal()"
+    >
+      ×
+    </span>
+
+    <h2>
+      Editar perfil
+    </h2>
+
+    <input
+      type="text"
+      id="editUsername"
+      placeholder="Usuario"
+    >
+
+    <input
+      type="text"
+      id="editName"
+      placeholder="Nombre"
+    >
+
+    <input
+      type="text"
+      id="editLastname"
+      placeholder="Apellido"
+    >
+
+    <input
+      type="email"
+      id="editEmail"
+      placeholder="Email"
+    >
+
+    <input
+      type="text"
+      id="editPhone"
+      placeholder="Teléfono"
+    >
+
+    <button
+      type="button"
+      onclick="openPasswordModal()"
+    >
+      Cambiar contraseña
+    </button>
+
+    <button
+      onclick="saveProfile()"
+    >
+      Guardar cambios
+    </button>
+
+    <p id="editProfileMessage"></p>
+
+  </div>
+
+</div>
+
+<!-- PASSWORD MODAL -->
+
+<div
+  id="passwordModal"
+  class="modal hidden"
+>
+
+  <div class="auth-modal-content">
+
+    <span
+      id="passwordClose"
+      class="close-btn"
+      onclick="closePasswordModal()"
+    >
+      ×
+    </span>
+
+    <h2>
+      Cambiar contraseña
+    </h2>
+
+    <input
+      type="password"
+      id="newPassword"
+      placeholder="Nueva contraseña"
+    >
+
+    <input
+      type="password"
+      id="repeatPassword"
+      placeholder="Repetir contraseña"
+    >
+
+    <button
+      onclick="savePassword()"
+    >
+      Guardar contraseña
+    </button>
+
+    <p id="passwordMessage"></p>
+
+  </div>
+
+</div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

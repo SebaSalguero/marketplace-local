@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Abrir mi comercio</title>
+
+  <link
+    rel="stylesheet"
+    href="css/seller.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/selector.css"
+  >
+
+</head>
+
+<body>
+
+  <div class="seller-topbar">
+
+    <h1>
+      Abrí tu comercio
+    </h1>
+
+  </div>
+
+  <div
+    class="modal-content"
+    style="
+      max-width:550px;
+      margin:40px auto;
+    "
+  >
+
+    <h2>
+      Bienvenido 👋
+    </h2>
+
+    <p
+      style="
+        text-align:center;
+        margin-bottom:30px;
+      "
+    >
+
+      Estás a unos pocos pasos de comenzar
+      a vender en Marketplace Local.
+
+    </p>
+
+    <input
+      id="businessName"
+      placeholder="Nombre del comercio"
+    >
+
+    <div class="custom-select">
+
+      <button
+
+        id="businessCategoryButton"
+
+        type="button"
+
+        class="selector-button"
+
+      >
+
+        Seleccionar rubro
+
+      </button>
+
+    </div>
+
+    <input
+      id="businessCity"
+      placeholder="Ciudad"
+    >
+
+    <input
+      id="businessAddress"
+      placeholder="Dirección"
+    >
+
+    <input
+      id="businessWhatsapp"
+      placeholder="WhatsApp"
+    >
+
+    <button
+
+      class="primary-btn"
+
+      onclick="createBusiness()"
+
+    >
+
+      Crear mi comercio
+
+    </button>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/selector.js"></script>
+  <script src="js/businessForm.js"></script>
+  <script src="js/createBusiness.js"></script>
+
+</body>
+
+</html>

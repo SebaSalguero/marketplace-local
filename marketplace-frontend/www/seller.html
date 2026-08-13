@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Seller Panel</title>
+
+  <link rel="stylesheet" href="css/seller.css">
+  <link rel="stylesheet" href="css/selector.css">
+</head>
+
+<body>
+
+  <div class="seller-topbar">
+
+    <button class="menu-btn" onclick="openSidebar()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+    <h1 id="businessTitle">
+      Mi comercio
+    </h1>
+
+  </div>
+
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay"
+      class="sidebar-overlay"
+      onclick="closeSidebar()">
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+
+      <button
+          class="close-sidebar"
+          onclick="closeSidebar()">
+          ✕
+      </button>
+
+      <div class="sidebar-profile">
+
+          <img
+              id="sidebarBusinessLogo"
+              class="sidebar-avatar"
+              src="assets/icons/store.png"
+              alt="Logo comercio"
+          >
+
+          <h3 id="sidebarBusinessName">
+              Mi comercio
+          </h3>
+
+          <p id="sidebarBusinessCategory"></p>
+
+      </div>
+
+      <hr>
+
+      <div class="sidebar-menu">
+
+          <button onclick="openEditBusinessModal(); closeSidebar();">
+
+              <img
+                  src="assets/icons/mi-comercio.png"
+                  class="menu-icon">
+
+              <span>Editar Comercio</span>
+
+          </button>
+
+          <button onclick="window.location='followers.html'">
+
+              <img
+                  src="assets/icons/seguidores.png"
+                  class="menu-icon">
+
+              <span>Seguidores</span>
+
+          </button>
+
+          <button onclick="window.location='myProducts.html'">
+
+              <img
+                  src="assets/icons/publicaciones.png"
+                  class="menu-icon">
+
+              <span>Publicaciones</span>
+
+          </button>
+
+          <button>
+
+              <img
+                  src="assets/icons/pedidos.png"
+                  class="menu-icon">
+
+              <span>Pedidos</span>
+
+          </button>
+<!--  VOLVER A ACTIVAR CUANDO TERMINEMOS LAS SUSCRIPCIONES
+          <button onclick="window.location='subscription.html'">
+
+              <img
+                  src="assets/icons/premium.png"
+                  class="menu-icon">
+
+              <span>Impulsar mi comercio</span>
+
+          </button>
+
+-->
+
+          <button onclick="window.location='businessReviews.html'">
+
+              <img
+                  src="assets/icons/reviews.png"
+                  class="menu-icon">
+
+              <span>Reseñas</span>
+
+          </button>
+
+          <button
+              class="sidebar-item"
+              onclick="window.location.href='index.html'"
+          >
+
+              <img
+                  src="assets/icons/back.png"
+                  class="menu-icon"
+              >
+
+              <spam>Ver como comprador</spam>
+
+          </button>
+
+          <button onclick="logout()">
+
+              <img
+                  src="assets/icons/logout.png"
+                  class="menu-icon">
+
+              <span>Cerrar sesión</span>
+
+          </button>
+
+      </div>
+
+  </div>
+
+
+<!--
+  
+  <div
+    id="sellerBannersContainer"
+    class="banner seller-banner-container"
+  >
+    <h2>CUENTAS PREMIUM</h2>
+  </div>
+
+-->
+  <div class="quick-actions">
+
+    <button
+      class="primary-btn"
+      onclick="openModal()"
+    >
+      Nueva publicación
+    </button>
+
+    <button
+      class="secondary-btn"
+      onclick="openBusiness()"
+    >
+      Ver <br> MI PAGINA
+    </button>
+
+  </div>
+
+
+  <div class="dashboard-card publications-card"
+      onclick="window.location.href='myProducts.html'">
+
+      <div class="card-icon">
+
+          <img
+              src="assets/icons/publicaciones.png"
+              alt="Publicaciones">
+
+      </div>
+
+      <div class="card-content">
+
+          <h3>Publicaciones</h3>
+
+          <p>
+
+              <strong id="dashboardTotal">0</strong> publicaciones<br>
+
+              <span id="dashboardActive">0</span> activas ·
+              <span id="dashboardOutStock">0</span> sin stock
+
+          </p>
+
+      </div>
+
+      <div class="card-arrow">
+
+          ›
+
+      </div>
+
+  </div>
+
+
+  <div class="dashboard-card" onclick="window.location='followers.html'">
+
+    <div class="card-icon">
+      <img
+        src="assets/icons/seguidores.png"
+        alt="Seguidores"
+      >
+    </div>
+
+    <div class="card-content">
+
+      <h3>Seguidores</h3>
+
+
+      <p id="followersCount">
+        Aún no tenés seguidores
+      </p>
+
+
+
+    </div>
+
+  </div>
+
+  <div class="dashboard-card">
+
+    <div class="card-icon">
+      <img
+        src="assets/icons/pedidos.png"
+        alt="Pedidos"
+      >
+    </div>
+
+    <div class="card-content">
+
+      <h3>Pedidos</h3>
+
+      <p>Sin pedidos</p>
+
+    </div>
+
+    <div class="card-arrow">
+      ›
+    </div>
+
+  </div>
+
+  <div class="analytics-box">
+
+    <h2>Estadísticas</h2>
+
+    <p>Próximamente</p>
+
+  </div>
+
+  <div id="productModal" class="modal hidden">
+
+  <div class="modal-content">
+
+    <span
+      class="close-btn"
+      onclick="closeModal()"
+    >
+      ×
+    </span>
+
+    <h2 id="publicationTitle">
+      Nueva publicación
+    </h2>
+
+    <div class="publication-selector two-tabs">
+
+        <div class="publication-tabs">
+
+            <button
+                type="button"
+                class="publication-tab active"
+                data-type="product">
+
+                Producto
+
+            </button>
+
+            <button
+                type="button"
+                class="publication-tab"
+                data-type="service">
+
+                Servicio
+
+            </button>
+
+            <div class="publication-line"></div>
+
+        </div>
+
+    </div>
+
+    <input
+      type="text"
+      id="productName"
+      placeholder="Nombre"
+    >
+
+    <textarea
+      id="productDescription"
+      placeholder="Descripción"
+    ></textarea>
+
+    <input
+      type="number"
+      id="productPrice"
+      placeholder="Precio"
+    >
+
+    <input
+        type="file"
+        id="productImage"
+        accept="image/*"
+    />
+
+    <img
+        id="imagePreview"
+        class="image-preview hidden"
+    />
+
+    <select id="productCategory">
+
+      <option value="">
+        Seleccionar categoría
+      </option>
+
+    </select>
+
+    <button
+        class="primary-btn"
+        onclick="createProduct()"
+    >
+
+        <span id="publicationButtonText">
+            Publicar
+        </span>
+
+    </button>
+
+  </div>
+
+</div>
+
+  <div
+    id="businessModal"
+    class="modal hidden"
+  >
+
+    <div class="modal-content">
+
+      <h2>Crear comercio</h2>
+
+      <input
+        type="text"
+        id="businessName"
+        placeholder="Nombre del comercio"
+      >
+
+      <div class="custom-select">
+
+          <div class="select-selected">
+              Seleccionar rubro
+          </div>
+
+          <div class="select-options"></div>
+
+          <select id="businessCategorySelect" hidden></select>
+
+          <button
+              type="button"
+              id="businessCategoryButton"
+              class="selector-button">
+
+              Seleccionar rubro
+
+          </button>
+
+      </div>
+
+      <input
+        type="text"
+        id="businessAddress"
+        placeholder="Dirección"
+      />
+
+      <input
+        type="text"
+        id="businessCity"
+        placeholder="Ciudad"
+      >
+
+      <input
+        type="text"
+        id="businessWhatsapp"
+        placeholder="WhatsApp"
+      >
+
+      <button onclick="createBusiness()">
+        Crear comercio
+      </button>
+
+      <button onclick="closeBusinessModal()">
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+  id="editBusinessModal"
+  class="modal hidden"
+>
+
+  <div class="modal-content">
+
+    <span
+      class="close-btn"
+      onclick="closeEditBusinessModal()"
+    >
+      ×
+    </span>
+
+<h2>Editar comercio</h2>
+
+<div class="form-section">
+
+    <h3>Información general</h3>
+
+    <input
+        type="text"
+        id="editBusinessName"
+        placeholder="Nombre">
+
+    <textarea
+        id="editBusinessDescription"
+        placeholder="Descripción"></textarea>
+
+    <div class="custom-select">
+
+        <div class="select-selected">
+            Seleccionar rubro
+        </div>
+
+        <div class="select-options"></div>
+
+        <select id="editBusinessCategorySelect" hidden></select>
+
+        <button
+            type="button"
+            id="editBusinessCategoryButton"
+            class="selector-button">
+
+            Seleccionar rubro
+
+        </button>
+
+    </div>
+
+    <input
+        type="text"
+        id="editBusinessCity"
+        placeholder="Ciudad">
+
+    <input
+        type="text"
+        id="editBusinessAddress"
+        placeholder="Dirección">
+
+
+
+</div>
+
+<div class="form-section">
+
+    <h3>Contacto</h3>
+
+    <input
+        type="text"
+        id="editBusinessWhatsapp"
+        placeholder="WhatsApp">
+
+    <input
+        type="text"
+        id="editBusinessInstagram"
+        placeholder="Instagram">
+
+    <input
+        type="text"
+        id="editBusinessFacebook"
+        placeholder="Facebook">
+
+</div>
+
+<div class="form-section">
+
+    <h3>Imágenes</h3>
+
+    <label class="file-label">
+        Logo del comercio
+    </label>
+
+    <input
+        type="file"
+        id="editBusinessLogo"
+        accept="image/*">
+
+    <label class="file-label">
+        Banner del comercio
+    </label>
+
+    <input
+        type="file"
+        id="editBusinessBanner"
+        accept="image/*">
+
+</div>
+
+<button
+    class="primary-btn"
+    onclick="updateBusiness()">
+
+    Guardar cambios
+
+</button>
+
+  </div>
+
+</div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/selector.js"></script>
+  <script src="js/businessForm.js"></script>
+  <script src="js/seller.js"></script>
+
+</body>
+
+</html>
+

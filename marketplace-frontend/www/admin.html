@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Panel Admin</title>
+
+  <link
+    rel="stylesheet"
+    href="css/admin.css"
+  >
+
+</head>
+
+<body>
+
+  <button
+    id="mobileMenuBtn"
+    class="mobile-menu-btn"
+    onclick="toggleSidebar()"
+  >
+    ☰
+  </button>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+      <h2>
+        Admin
+      </h2>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('dashboard')"
+      >
+        Dashboard
+      </button>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('users')"
+      >
+        Usuarios
+      </button>
+
+      <button
+        id="messagesMenuBtn"
+        class="admin-menu-btn"
+        onclick="showSection('messages')"
+      >
+
+        Mensajes
+
+        <span
+          id="messagesBadge"
+          class="menu-badge hidden"
+        >
+        </span>
+
+      </button>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('categories')"
+      >
+        Categorías
+      </button>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('businessCategories')"
+      >
+        Rubros
+      </button>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('businesses')"
+      >
+        Comercios
+      </button>
+
+      <button
+        class="admin-menu-btn"
+        onclick="showSection('banners')"
+      >
+        Banners
+      </button>
+
+    </aside>
+
+    <div
+      id="sidebarOverlay"
+      class="sidebar-overlay hidden"
+      onclick="closeSidebar()"
+    ></div>
+
+    <!-- CONTENT -->
+
+    <main class="admin-content">
+
+        <section id="dashboardSection">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <div
+            id="statsContainer"
+            class="stats-grid"
+        >
+
+        </div>
+
+        </section>
+
+        <section
+        id="usersSection"
+        class="hidden"
+        >
+
+        <h1>
+            Usuarios
+        </h1>
+
+        <div
+            id="usersContainer"
+            class="users-grid"
+        >
+
+        </div>
+
+        </section>
+
+        <section
+          id="messagesSection"
+          class="hidden"
+        >
+
+          <h1>
+            Mensajes
+          </h1>
+
+          <div
+            id="messagesContainer"
+          ></div>
+
+        </section>
+
+        <section
+          id="categoriesSection"
+          class="hidden"
+        >
+
+          <h1>
+            Categorías
+          </h1>
+
+          <button
+            class="add-btn"
+            onclick="openCategoryModal()"
+          >
+            + Nueva categoría
+          </button>
+
+          <div
+            id="categoriesContainer"
+            class="categories-admin-grid"
+          ></div>
+
+        </section>
+
+        <section
+          id="businessCategoriesSection"
+          class="hidden"
+        >
+
+          <h1>
+            Rubros
+          </h1>
+
+          <button
+            class="add-btn"
+            onclick="openBusinessCategoryModal()"
+          >
+            + Nuevo rubro
+          </button>
+
+          <div
+            id="businessCategoriesContainer"
+            class="categories-admin-grid"
+          ></div>
+
+        </section>
+
+      <section
+        id="businessesSection"
+        class="hidden"
+      >
+
+        <h1>
+          Comercios
+        </h1>
+
+        <div
+          id="businessesContainer"
+          class="businesses-admin-grid"
+        >
+
+        </div>
+
+      </section>
+
+      <section
+        id="bannersSection"
+        class="admin-section hidden"
+      >
+
+      <div class="section-header">
+
+        <h2>Banners</h2>
+
+      </div>
+
+      <div class="banner-tabs">
+
+        <button
+          id="indexBannersTab"
+          class="banner-tab active"
+          onclick="setBannerType('index')"
+        >
+          INDEX
+        </button>
+
+        <button
+          id="sellerBannersTab"
+          class="banner-tab"
+          onclick="setBannerType('seller')"
+        >
+          SELLER
+        </button>
+
+      </div>
+
+      <div class="banner-toolbar">
+
+        <button
+          id="addBannerBtn"
+          class="add-btn"
+          onclick="openBannerModal()"
+        >
+          + Nuevo banner Index
+        </button>
+
+      </div>
+
+      <div id="bannersAdminContainer"></div>
+
+      </section>
+
+      <div
+        id="categoryModal"
+        class="modal hidden"
+      >
+
+        <div class="modal-content">
+          <div class="modal-header">
+
+            <h2>
+              Categoría
+            </h2>
+
+            <button
+              class="modal-close-btn"
+              onclick="closeCategoryModal()"
+            >
+              ✕
+            </button>
+
+          </div>
+
+
+          <input
+            id="categoryName"
+            placeholder="Nombre"
+          >
+
+          <select id="categoryType">
+
+              <option value="product">
+                  Producto
+              </option>
+
+              <option value="service">
+                  Servicio
+              </option>
+
+          </select>
+
+          <div class="category-image-wrapper">
+
+            <img
+              id="categoryPreview"
+              src="assets/images/default-category.png"
+              class="category-preview"
+            >
+
+            <button
+              type="button"
+              class="image-delete-btn"
+              onclick="removeCategoryCurrentImage()"
+            >
+              ✕
+            </button>
+
+            <label
+              class="image-change-btn"
+              for="categoryImage"
+            >
+              +
+            </label>
+
+          </div>
+
+          <input
+            type="file"
+            id="categoryImage"
+            accept="image/*"
+          >
+
+        <div class="modal-actions">
+
+          <button
+            class="cancel-btn"
+            onclick="closeCategoryModal()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            class="save-btn"
+            onclick="saveCategory()"
+          >
+            Guardar
+          </button>
+
+        </div>
+
+        </div>
+
+      </div>
+
+      <div
+        id="businessCategoryModal"
+        class="modal hidden"
+      >
+
+        <div class="modal-content">
+
+          <div class="modal-header">
+
+            <h2>
+              Rubro
+            </h2>
+
+            <button
+              class="modal-close-btn"
+              onclick="closeBusinessCategoryModal()"
+            >
+              ✕
+            </button>
+
+          </div>
+
+          <input
+            id="businessCategoryName"
+            placeholder="Nombre"
+          >
+
+          <div class="category-image-wrapper">
+
+            <img
+              id="businessCategoryPreview"
+              src="assets/images/default-category.png"
+              class="category-preview"
+            >
+
+            <button
+              type="button"
+              class="image-delete-btn"
+              onclick="removeBusinessCategoryCurrentImage()"
+            >
+              ✕
+            </button>
+
+            <label
+              class="image-change-btn"
+              for="businessCategoryImage"
+            >
+              +
+            </label>
+
+          </div>
+
+          <input
+            type="file"
+            id="businessCategoryImage"
+            accept="image/*"
+          >
+
+          <div class="modal-actions">
+
+            <button
+              class="cancel-btn"
+              onclick="closeBusinessCategoryModal()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              class="save-btn"
+              onclick="saveBusinessCategory()"
+            >
+              Guardar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Modal Banner -->
+
+      <div
+        id="bannerModal"
+        class="modal hidden"
+      >
+
+        <div class="modal-content">
+
+          <div class="modal-header">
+
+            <h2>
+              Banner
+            </h2>
+
+            <button
+              class="modal-close-btn"
+              onclick="closeBannerModal()"
+            >
+              ✕
+            </button>
+
+          </div>
+
+          <input
+            id="bannerTitle"
+            placeholder="Título"
+          >
+
+          <input
+            id="bannerLink"
+            placeholder="Link del banner"
+          >
+
+          <select
+            id="bannerType"
+            class="hidden"
+          >
+
+            <option value="index">
+              Index
+            </option>
+
+            <option value="seller">
+              Seller
+            </option>
+
+          </select>
+
+          <input
+            type="number"
+            id="bannerPosition"
+            placeholder="Posición"
+          >
+
+          <div class="category-image-wrapper">
+
+            <img
+              id="bannerPreview"
+              src="assets/images/default-category.png"
+              class="category-preview"
+            >
+
+            <button
+              type="button"
+              class="image-delete-btn"
+              onclick="removeBannerCurrentImage()"
+            >
+              ✕
+            </button>
+
+            <label
+              class="image-change-btn"
+              for="bannerImage"
+            >
+              +
+            </label>
+
+          </div>
+
+          <input
+            type="file"
+            id="bannerImage"
+            accept="image/*"
+          >
+
+          <div class="modal-actions">
+
+            <button
+              class="cancel-btn"
+              onclick="closeBannerModal()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              class="save-btn"
+              onclick="saveBanner()"
+            >
+              Guardar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

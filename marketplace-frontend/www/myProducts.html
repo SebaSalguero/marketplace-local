@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis publicaciones</title>
+
+    <link rel="stylesheet" href="css/seller.css">
+    <link rel="stylesheet" href="css/myProducts.css">
+
+</head>
+
+<body>
+
+    <!-- Topbar -->
+
+    <header class="seller-topbar">
+
+        <button class="back-btn" onclick="goBack()">
+            <img src="assets/icons/back.png" class="back-icon">
+        </button>
+
+        <h1 class="topbar-title">
+            Mis publicaciones
+        </h1>
+
+    </header>
+
+
+
+    <!-- Estadísticas -->
+
+    <section class="stats-container">
+
+        <div class="stat-card">
+
+            <span class="stat-number" id="totalProducts">0</span>
+
+            <span class="stat-label">Total</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-number" id="activeProducts">0</span>
+
+            <span class="stat-label">Activas</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-number" id="outStockProducts">0</span>
+
+            <span class="stat-label">Sin stock</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-number" id="expiredProducts">0</span>
+
+            <span class="stat-label">Vencidas</span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Barra de búsqueda -->
+
+    <section class="toolbar">
+
+        <input
+
+            type="text"
+
+            id="searchInput"
+
+            placeholder="Buscar publicación...">
+
+        <select id="statusFilter">
+
+            <option value="all">
+
+                Todas
+
+            </option>
+
+            <option value="active">
+
+                Activas
+
+            </option>
+
+            <option value="outstock">
+
+                Sin stock
+
+            </option>
+
+            <option value="expired">
+
+                Vencidas
+
+            </option>
+
+        </select>
+
+    </section>
+
+    <section style="margin:25px;">
+
+        <button
+            class="primary-btn"
+            onclick="newProduct()">
+
+            + Nuevo producto
+
+        </button>
+
+    </section>
+
+    <!-- Lista -->
+
+    <section>
+
+        <div
+
+            id="productsContainer"
+
+            class="products-grid">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Modal -->
+
+    <div
+
+        id="editModal"
+
+        class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>
+
+                    Editar publicación
+
+                </h2>
+
+                <button id="closeModal">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+
+            <h2 id="modalTitle">Producto</h2>
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Nombre">
+
+            <select id="productCategory" size="1">
+
+                <option value="">
+                    Seleccionar categoría
+                </option>
+
+            </select>
+
+            <textarea
+                id="productDescription"
+                placeholder="Descripción">
+            </textarea>
+
+            <input
+                type="number"
+                id="productPrice"
+                placeholder="Precio">
+
+            <input
+                type="number"
+                id="productStock"
+                placeholder="Stock">
+
+            <input
+                type="file"
+                id="productImage"
+                accept="image/*">
+
+            <img
+                id="imagePreview"
+                class="image-preview hidden">
+
+
+
+            <button
+                class="primary-btn"
+                id="saveProductBtn"
+                onclick="saveProduct()">
+
+                Guardar producto
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/myProducts.js"></script>
+
+</body>
+
+</html>

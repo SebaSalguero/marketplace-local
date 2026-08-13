@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Impulsar mi comercio</title>
+
+    <link
+        rel="stylesheet"
+        href="css/seller.css">
+
+    <link
+        rel="stylesheet"
+        href="css/subscription.css">
+
+</head>
+
+<body>
+
+    <div class="seller-topbar subscription-topbar">
+
+        <button
+            class="back-btn"
+            onclick="goBack()">
+
+            <img
+                src="assets/icons/back.png"
+                class="back-icon"
+                alt="Volver">
+
+        </button>
+
+        <h1>
+
+            Impulsar mi comercio
+
+        </h1>
+
+    </div>
+
+    <!-- Overlay -->
+
+    <div
+        id="sidebarOverlay"
+        class="sidebar-overlay"
+        onclick="closeSidebar()">
+    </div>
+
+    <!-- Sidebar -->
+
+    <div
+        id="sidebar"
+        class="sidebar">
+
+        <!-- Copiar exactamente el mismo sidebar de seller.html -->
+
+    </div>
+
+    <main class="subscription-page">
+
+        <section class="hero">
+
+            <h2>
+
+                Hacé crecer tu comercio
+
+            </h2>
+
+            <p>
+
+                Conseguí más visibilidad, llegá a nuevos clientes y aprovechá nuevas herramientas para vender más.
+
+            </p>
+
+        </section>
+
+        <div class="subscription-tabs">
+
+            <button
+                id="plansTab"
+                class="subscription-tab active"
+                onclick="showTab('plans')">
+
+                PLANES
+
+            </button>
+
+            <button
+                id="boostsTab"
+                class="subscription-tab"
+                onclick="showTab('boosts')">
+
+                IMPULSOS
+
+            </button>
+
+            <div class="subscription-line"></div>
+
+        </div>
+
+        <div id="plansContent">
+
+            <section
+                id="currentPlan"
+                class="subscription-card">
+
+                <h3>Tu plan actual</h3>
+
+                <div class="loading">
+                    Cargando...
+                </div>
+
+            </section>
+
+            <section>
+
+                <h2 class="section-title">
+
+                    Elegí un plan
+
+                </h2>
+
+                <div
+                    id="plansContainer"
+                    class="plans-grid">
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div
+            id="boostsContent"
+            class="hidden">
+
+
+            <div
+                id="boostsContainer"
+                class="plans-grid">
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/subscription.js"></script>
+
+</body>
+
+</html>
