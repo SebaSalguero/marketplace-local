@@ -5,10 +5,12 @@ const app = express();
 
 app.use(express.static(__dirname));
 
-app.get("*", (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT);
+app.listen(PORT, () => {
+  console.log(`Frontend ejecutándose en el puerto ${PORT}`);
+});
