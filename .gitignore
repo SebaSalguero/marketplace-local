@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+
+# Android / Capacitor
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Archivos de Android Studio
+.idea/
+*.iml
+
+# Archivos temporales
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
