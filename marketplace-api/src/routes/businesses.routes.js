@@ -273,14 +273,12 @@ router.put(
 
 
       const logo = req.files.logo
-        ? `/uploads/${req.files.logo[0].filename}`
-        : null;
-
-
+          ? req.files.logo[0].path
+          : null;
 
       const banner = req.files.banner
-        ? `/uploads/${req.files.banner[0].filename}`
-        : null;
+          ? req.files.banner[0].path
+          : null;
 
 
 
