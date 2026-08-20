@@ -10,3 +10,5 @@ function img(url) {
 
   return `${CONFIG.API_URL}/uploads/${url}`;
 }
+
+

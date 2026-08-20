@@ -118,7 +118,7 @@ function renderProduct(product){
       <img
         src="${
           product.image
-            ? `${CONFIG.API_URL}${product.image}`
+            ? `${CONFIG.getImageUrl(product.image)}`
             : "https://placehold.co/600"
         }"
 
@@ -220,7 +220,7 @@ function renderProduct(product){
         <img
           src="${
             product.business_logo
-              ? `${CONFIG.API_URL}${product.business_logo}`
+              ? `${CONFIG.getImageUrl(product.business_logo)}`
               : "https://placehold.co/100"
           }"
           class="seller-logo"
@@ -384,7 +384,7 @@ function createBusinessMap(product){
                   <img
                       src="${
                           product.business_logo
-                            ? `${CONFIG.API_URL}${product.business_logo}`
+                            ? `${CONFIG.getImageUrl(product.business_logo)}`
                             : "assets/icons/store.png"
                       }"
                   >
@@ -1217,7 +1217,7 @@ function renderMiniProducts(
       >
 
         <img
-          src="${CONFIG.API_URL}${product.image}"
+          src="${CONFIG.getImageUrl(product.image)}"
           class="product-image"
         >
 
@@ -1553,4 +1553,7 @@ function initTabs(){
   });
 
 }
+
+
+
 

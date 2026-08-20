@@ -95,7 +95,7 @@ function renderSellerBanners(banners){
       >
 
         <img
-          src="${CONFIG.API_URL}${banner.image}"
+          src="${CONFIG.getImageUrl(banner.image)}"
           alt="${banner.title || "Banner seller"}"
           class="seller-banner-image"
         >
@@ -262,7 +262,7 @@ async function loadMyBusiness() {
 
     sidebarLogo.src =
         business.logo
-          ? `${CONFIG.API_URL}${business.logo}`
+          ? `${CONFIG.getImageUrl(business.logo)}`
           : "assets/icons/store.png";
 
 
@@ -590,7 +590,7 @@ function openEditModal(productId){
     const preview =
         document.getElementById("imagePreview");
 
-    preview.src = `${CONFIG.API_URL}${product.image}`;
+    preview.src = CONFIG.getImageUrl(product.image);
 
     preview.classList.remove("hidden");
 
@@ -939,3 +939,7 @@ document
           );
 
       });
+
+
+
+

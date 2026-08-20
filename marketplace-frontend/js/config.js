@@ -1,7 +1,23 @@
 const CONFIG = {
-    API_URL:
-        location.hostname === "localhost" ||
-        location.hostname === "127.0.0.1"
-            ? "http://localhost:3000"
-            : "https://marketplace-local-production.up.railway.app"
+
+    API_URL: "https://marketplace-local-production.up.railway.app",
+
+    getImageUrl: function (image) {
+
+        if (!image) {
+            return "";
+        }
+
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://")
+        ) {
+            return image;
+        }
+
+        return this.API_URL + image;
+    }
+
 };
+
+

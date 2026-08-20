@@ -99,7 +99,7 @@ function renderFavorites(
         >
 
           <img
-            src="${CONFIG.API_URL}${product.image}"
+            src="${CONFIG.getImageUrl(product.image)}"
             class="product-image"
           >
 
@@ -152,3 +152,5 @@ function goBack(){
 }
 
 loadFavorites();
+
+

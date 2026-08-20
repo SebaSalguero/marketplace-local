@@ -70,7 +70,7 @@ function renderBusiness(business) {
 
   <div
       class="business-banner"
-      style="background-image:url('${business.banner ? CONFIG.API_URL + business.banner : ""}')"
+      style="background-image:url('${business.banner ? CONFIG.getImageUrl(business.banner) : ""}')"
   >
 
       <div class="banner-overlay"></div>
@@ -82,7 +82,7 @@ function renderBusiness(business) {
       <div class="business-logo-wrapper">
 
           <img
-              src="${business.logo ? CONFIG.API_URL + business.logo : "https://placehold.co/160"}"
+              src="${business.logo ? CONFIG.getImageUrl(business.logo) : "https://placehold.co/160"}"
               class="business-logo"
           >
 
@@ -219,7 +219,7 @@ function renderProducts(products) {
       >
 
         <img
-          src="${CONFIG.API_URL}${product.image}"
+          src="${CONFIG.getImageUrl(product.image)}"
           class="product-image"
         />
 

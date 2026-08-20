@@ -240,7 +240,7 @@ function renderProducts() {
             <img
                 src="${
                     product.image
-                        ? `${CONFIG.API_URL}${product.image}`
+                        ? CONFIG.getImageUrl(product.image)
                         : "assets/images/default-product.png"
                 }"
                 class="product-thumb">
