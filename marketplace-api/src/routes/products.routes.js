@@ -449,6 +449,23 @@ router.put(
       ? req.file.path
       : req.body.image;
 
+    const currentProduct = await pool.query(
+      `
+      SELECT type
+      FROM products
+      WHERE id = $1
+      `,
+      [id]
+    );
+
+    if (currentProduct.rows.length === 0) {
+      return res.status(404).json({
+        error: "Producto no encontrado"
+      });
+    }
+
+    const productType = type || currentProduct.rows[0].type;
+
     const result = await pool.query(
 
       `
@@ -472,7 +489,7 @@ router.put(
         stock,
         image,
         category_id,
-        type,
+        productType,
         id
       ]
 
