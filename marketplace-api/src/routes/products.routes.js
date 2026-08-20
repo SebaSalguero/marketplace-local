@@ -106,7 +106,7 @@ router.post(
     } = req.body;
 
     const image = req.file
-      ? `/uploads/${req.file.filename}`
+      ? req.file.path
       : null;
 
     // Obtener el máximo de publicaciones permitido
@@ -446,7 +446,7 @@ router.put(
     } = req.body;
 
     const image = req.file
-      ? `/uploads/${req.file.filename}`
+      ? req.file.path
       : req.body.image;
 
     const result = await pool.query(
