@@ -262,7 +262,7 @@ async function loadMyBusiness() {
 
     sidebarLogo.src =
         business.logo
-          ? CONFIG.getImageUrl(business.logo)
+          ? `${CONFIG.getImageUrl(business.logo)}`
           : "assets/icons/store.png";
 
 
@@ -591,6 +591,7 @@ function openEditModal(productId){
         document.getElementById("imagePreview");
 
     preview.src = CONFIG.getImageUrl(product.image);
+
     preview.classList.remove("hidden");
 
     openModal();
@@ -938,3 +939,7 @@ document
           );
 
       });
+
+
+
+

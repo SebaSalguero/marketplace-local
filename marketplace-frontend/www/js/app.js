@@ -217,7 +217,7 @@ function renderBanners(banners){
         >
 
           <img
-            src="${CONFIG.getImageUrl(banner.image)}""
+            src="${CONFIG.getImageUrl(banner.image)}"
             alt="${banner.title || 'Banner'}"
           >
 
@@ -266,7 +266,7 @@ function renderCategories(categories) {
   categories.forEach(category => {
 
     const imageSrc = category.image
-      ? CONFIG.getImageUrl(category.image)
+      ? `${CONFIG.getImageUrl(category.image)}`
       : "assets/images/default-category.png";
 
     container.innerHTML += `
@@ -319,7 +319,7 @@ function renderBusinesses(businesses) {
         <img
           src="${
             business.logo
-              ? CONFIG.getImageUrl(business.logo)
+              ? `${CONFIG.getImageUrl(business.logo)}`
               : 'assets/icons/store.png'
           }"
           class="business-profile-logo"
@@ -1773,3 +1773,5 @@ document.addEventListener("click", (e) => {
     }
 
 });
+
+

@@ -1,4 +1,5 @@
 const CONFIG = {
+
     API_URL: "https://marketplace-local-production.up.railway.app",
 
     getImageUrl: function (image) {
@@ -16,4 +17,7 @@ const CONFIG = {
 
         return this.API_URL + image;
     }
+
 };
+
+

@@ -127,7 +127,7 @@ function renderBusinesses(
               <img
                 src="${
                   business.logo
-                    ? CONFIG.getImageUrl(business.logo)
+                    ? `${CONFIG.getImageUrl(business.logo)}`
                     : "https://placehold.co/80"
                 }"
                 class="follow-logo"
@@ -197,7 +197,7 @@ function renderBusinesses(
                   <img
                     src="${
                       product.image
-                        ? CONFIG.getImageUrl(product.image)
+                        ? `${CONFIG.getImageUrl(product.image)}`
                         : "assets/images/default-product.png"
                     }"
                     class="mini-image"
@@ -297,3 +297,5 @@ function openProduct(
 }
 
 loadBusinessesFeed();
+
+

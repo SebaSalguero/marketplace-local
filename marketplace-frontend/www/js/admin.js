@@ -757,7 +757,7 @@ function renderBusinesses(
           <img
             src="${
               business.logo
-                ? CONFIG.getImageUrl(business.logo)
+                ? `${CONFIG.getImageUrl(business.logo)}`
                 : "assets/default-business.png"
             }"
             class="business-admin-logo"
@@ -1204,7 +1204,7 @@ function renderCategoriesAdmin(
         <img
           src="${
             category.image
-              ? CONFIG.getImageUrl(category.image)
+              ? `${CONFIG.getImageUrl(category.image)}`
               : "assets/images/default-category.png"
           }"
           class="category-admin-image"
@@ -1291,7 +1291,7 @@ console.log(CONFIG.API_URL);
       "categoryPreview"
     ).src =
       image
-        ? CONFIG.getImageUrl(image)
+        ? `${CONFIG.getImageUrl(image)}`
         : "assets/images/default-category.png";
 
     document.getElementById(
@@ -1560,7 +1560,7 @@ function renderBusinessCategoriesAdmin(
         <img
           src="${
             category.image
-              ? CONFIG.getImageUrl(category.image)
+              ? `${CONFIG.getImageUrl(category.image)}`
               : "assets/images/default-category.png"
           }"
           class="category-admin-image"
@@ -2333,3 +2333,7 @@ document
 
 loadStats();
 loadMessagesBadge();
+
+
+
+

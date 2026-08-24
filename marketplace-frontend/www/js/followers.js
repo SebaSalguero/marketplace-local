@@ -85,5 +85,18 @@ function renderFollowers(followers) {
     document.getElementById("followersTotal").textContent = followers.length;
 }
 
+function goBack() {
+
+    if (window.history.length > 1) {
+
+        window.history.back();
+
+    } else {
+
+        window.location.href = "index.html";
+
+    }
+
+}
 
 document.addEventListener("DOMContentLoaded", loadFollowers);
