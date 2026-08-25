@@ -6,6 +6,11 @@ const pool = require("../db/database");
 const upload = require("../middlewares/upload");
 const optionalAuth = require("../middlewares/optionalAuth");
 
+
+/* =========================
+   LISTAR CATEGORÍAS
+========================= */
+
 router.get("/", async (req, res) => {
 
   try {
@@ -14,7 +19,7 @@ router.get("/", async (req, res) => {
 
     let result;
 
-    if(type){
+    if (type) {
 
       result = await pool.query(
 
@@ -29,7 +34,7 @@ router.get("/", async (req, res) => {
 
       );
 
-    }else{
+    } else {
 
       result = await pool.query(
 
@@ -58,11 +63,15 @@ router.get("/", async (req, res) => {
 });
 
 
+/* =========================
+   FEED DE CATEGORÍAS
+========================= */
+
 router.get(
   "/feed/all",
-  async(req,res)=>{
+  async (req, res) => {
 
-    try{
+    try {
 
       const type =
         req.query.type || "product";
@@ -72,22 +81,21 @@ router.get(
 
           `
           SELECT *
-
           FROM categories
-
           WHERE type = $1
-
           ORDER BY id ASC
           `,
+
           [type]
+
         );
 
-      const result=[];
+      const result = [];
 
-      for(
+      for (
         const category
         of categories.rows
-      ){
+      ) {
 
         const products =
           await pool.query(
@@ -95,13 +103,13 @@ router.get(
             `
             SELECT
               products.*,
-              businesses.name
-              AS business_name
+              businesses.name AS business_name
+
             FROM products
 
             LEFT JOIN businesses
-            ON businesses.id=
-            products.business_id
+              ON businesses.id =
+              products.business_id
 
             WHERE
               category_id = $1
@@ -109,6 +117,7 @@ router.get(
 
             ORDER BY
               products.id DESC
+
             LIMIT 12
             `,
 
@@ -132,7 +141,7 @@ router.get(
 
       res.json(result);
 
-    }catch(error){
+    } catch (error) {
 
       console.log(error);
 
@@ -146,22 +155,42 @@ router.get(
   }
 );
 
+
+/* =========================
+   CREAR CATEGORÍA
+========================= */
+
 router.post(
   "/",
   upload.single("image"),
 
-  async(req,res)=>{
+  async (req, res) => {
 
-    try{
+    try {
 
       const {
         name,
         type
       } = req.body;
 
+      /*
+       * Multer + Cloudinary ya subieron
+       * la imagen.
+       *
+       * req.file.path contiene
+       * la URL de Cloudinary.
+       */
+
+      console.log("REQ.FILE:", req.file);
+
+console.log("REQ.FILE PATH:", req.file?.path);
+console.log("REQ.FILE FILENAME:", req.file?.filename);
+console.log("REQ.FILE PUBLIC_ID:", req.file?.public_id);
+
+
       const image =
         req.file
-          ? `/uploads/${req.file.filename}`
+          ? req.file.path
           : null;
 
       const result =
@@ -170,23 +199,25 @@ router.post(
           `
           INSERT INTO categories
           (
-              name,
-              image,
-              type
+            name,
+            image,
+            type
           )
+
           VALUES
           (
-              $1,
-              $2,
-              $3
+            $1,
+            $2,
+            $3
           )
+
           RETURNING *
           `,
 
           [
-              name,
-              image,
-              type || "product"
+            name,
+            image,
+            type || "product"
           ]
 
         );
@@ -195,7 +226,7 @@ router.post(
         result.rows[0]
       );
 
-    }catch(error){
+    } catch (error) {
 
       console.log(error);
 
@@ -209,27 +240,54 @@ router.post(
   }
 );
 
+
+/* =========================
+   EDITAR CATEGORÍA
+========================= */
+
 router.put(
   "/:id",
-
   upload.single("image"),
 
-  async(req,res)=>{
+  async (req, res) => {
 
-    try{
+    try {
 
       const { id } =
         req.params;
 
       const {
-          name,
-          type
+        name,
+        type
       } = req.body;
 
-      const image =
-        req.file
-          ? `/uploads/${req.file.filename}`
-          : null;
+      /*
+       * Si se subió una imagen nueva,
+       * req.file.path contiene
+       * la URL de Cloudinary.
+       */
+
+      let image = null;
+
+      if (req.file) {
+
+        image =
+          req.file.path;
+
+      }
+
+      /*
+       * Si el usuario eliminó
+       * la imagen actual.
+       */
+
+      if (
+        req.body.removeImage === "true"
+      ) {
+
+        image = "";
+
+      }
 
       const result =
         await pool.query(
@@ -239,11 +297,22 @@ router.put(
 
           SET
 
-          name = $1,
+            name = $1,
 
-          image = COALESCE($2,image),
+            image =
+              CASE
 
-          type = $3
+                WHEN $2 = ''
+                  THEN NULL
+
+                WHEN $2 IS NOT NULL
+                  THEN $2
+
+                ELSE image
+
+              END,
+
+            type = $3
 
           WHERE id = $4
 
@@ -259,11 +328,22 @@ router.put(
 
         );
 
+      if (
+        result.rows.length === 0
+      ) {
+
+        return res.status(404).json({
+          error:
+            "Categoría no encontrada"
+        });
+
+      }
+
       res.json(
         result.rows[0]
       );
 
-    }catch(error){
+    } catch (error) {
 
       console.log(error);
 
@@ -277,19 +357,24 @@ router.put(
   }
 );
 
+
+/* =========================
+   ELIMINAR CATEGORÍA
+========================= */
+
 router.delete(
   "/:id",
 
-  async(req,res)=>{
+  async (req, res) => {
 
-    try{
+    try {
 
       await pool.query(
 
         `
         DELETE
         FROM categories
-        WHERE id=$1
+        WHERE id = $1
         `,
 
         [req.params.id]
@@ -297,10 +382,10 @@ router.delete(
       );
 
       res.json({
-        success:true
+        success: true
       });
 
-    }catch(error){
+    } catch (error) {
 
       console.log(error);
 
@@ -314,9 +399,15 @@ router.delete(
   }
 );
 
+
+/* =========================
+   PRODUCTOS DE CATEGORÍA
+========================= */
+
 router.get(
   "/:id/products",
   optionalAuth,
+
   async (req, res) => {
 
     try {
@@ -326,7 +417,6 @@ router.get(
 
       const type =
         req.query.type;
-
 
       let query = `
 
@@ -344,51 +434,55 @@ router.get(
 
             FROM favorites f
 
-            WHERE f.product_id = products.id
-            AND f.user_id = $1
+            WHERE
+              f.product_id =
+              products.id
+
+              AND f.user_id =
+              $1
 
           ) AS is_favorite
 
-
         FROM products
-
 
         JOIN businesses
 
-        ON businesses.id = products.business_id
+          ON businesses.id =
+          products.business_id
 
-
-        WHERE products.category_id = $2
+        WHERE
+          products.category_id =
+          $2
 
       `;
-
 
       const params = [
         userId,
         req.params.id
       ];
 
-
-      if(
+      if (
         type &&
         type !== "all"
-      ){
+      ) {
 
         query += `
-          AND products.type = $3
+
+          AND products.type =
+          $3
+
         `;
 
         params.push(type);
 
       }
 
-
       query += `
 
-        ORDER BY products.id DESC
+        ORDER BY
+          products.id DESC
 
       `;
-
 
       const result =
         await pool.query(
@@ -396,11 +490,9 @@ router.get(
           params
         );
 
-
       res.json(
         result.rows
       );
-
 
     } catch (error) {
 
@@ -415,5 +507,6 @@ router.get(
 
   }
 );
+
 
 module.exports = router;
